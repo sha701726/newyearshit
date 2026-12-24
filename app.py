@@ -7,6 +7,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from flask import Flask, jsonify, render_template, request, session
+from flask_limiter import Limiter
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 from PIL import Image
@@ -18,6 +19,8 @@ app = Flask(__name__)
 app.config.update(SECRET_KEY=config.SECRET_KEY, MAX_CONTENT_LENGTH=5 * 1024 * 1024,
                   SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                   SESSION_COOKIE_SECURE=config.PRODUCTION)
+# limit har verified email ke hisaab se
+limiter = Limiter(lambda: session.get("email", "anonymous"), app=app, storage_uri="memory://")
 lock = threading.Lock()   # isliye gunicorn --workers 1 rakhein
 
 
@@ -35,6 +38,21 @@ def csrf():
         sent = request.headers.get("X-CSRF-Token", "")
         if not sent or not secrets.compare_digest(sent.encode(), session.get("csrf", "").encode()):
             return fail("Page refresh karke dobara try karein", 403)
+
+
+@app.after_request
+def secure_headers(res):
+    res.headers["X-Content-Type-Options"] = "nosniff"
+    res.headers["X-Frame-Options"] = "DENY"
+    if config.PRODUCTION:
+        res.headers["Strict-Transport-Security"] = "max-age=31536000"
+        res.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return res
+
+
+@app.errorhandler(429)
+def too_many(e):
+    return fail("Bahut zyada requests, ek minute baad try karein", 429)
 
 
 @app.errorhandler(Exception)
@@ -67,6 +85,7 @@ def google_login():
 
 
 @app.post("/register")
+@limiter.limit("10 per minute")
 def register():
     d = request.get_json(silent=True) or {}
     name, partner, phone, email = (str(d.get(k, "")).strip() for k in ("name", "partner", "phone", "email"))
@@ -89,6 +108,7 @@ def register():
 
 
 @app.post("/selfie")
+@limiter.limit("10 per minute")
 def selfie():
     reg, photo = session.get("reg"), request.files.get("selfie")
     if not reg or not photo:
