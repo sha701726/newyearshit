@@ -2,4 +2,5 @@
 __pycache__/
 token.json
 venv/
-.venv/
+credentials/
+.env

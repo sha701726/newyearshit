@@ -1,39 +1,96 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>New Year Selfie Competition</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>New Year Selfie Competition</title>
 <script src="https://accounts.google.com/gsi/client" async defer onload="initG()"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font:16px/1.5 system-ui,sans-serif;color:#111;background:url('/static/images/bg.webp') center/cover fixed}
-main{width:100%;max-width:440px;background:#fffffff2;border-radius:20px;padding:24px;box-shadow:0 12px 40px #0005}
-section{animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){section{animation:none}}
-[hidden]{display:none!important}h1,h2{margin:0 0 12px}input:not([type=checkbox]){width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:10px;font:inherit}
-label{display:block;margin:8px 0}button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#111;color:#fff;font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.5}
-#preview{max-width:100%;border-radius:12px}#msg{color:#b00020;font-weight:600}
-#rules{height:calc(100vh - 260px);height:calc(100dvh - 260px);min-height:200px;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;padding-right:8px}
-.card{border:1px solid #e3d9c2;border-radius:14px;padding:14px;margin-bottom:12px;background:#fff;animation:in .4s both}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
-.card h3{display:flex;gap:8px;align-items:center;margin:0;font-size:17px;line-height:1.3}.card svg{width:22px;height:22px;flex:none;fill:none;stroke:#8a6100;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card p{margin:8px 0}.card .sub{margin:4px 0 8px;color:#555}.card ul,.card ol{margin:8px 0;padding-left:20px}.card li{margin:4px 0}
-.card .key{background:#fff3d1;border-left:4px solid #b8860b;border-radius:6px;padding:8px 10px;font-weight:600}
-#hint{margin:10px 0 0;text-align:center;font-size:14px;color:#555}#next{border-radius:999px}#next:disabled{cursor:not-allowed}#next:not(:disabled){animation:pop .45s}@keyframes pop{50%{transform:scale(1.04)}}
-@media(prefers-reduced-motion:reduce){.card,#next:not(:disabled){animation:none}#rules{scroll-behavior:auto}}
-</style></head><body><main>
-<section data-s="1"><h1>New Year Selfie Competition 2027</h1><p>Apne partner ke saath selfie lein aur hissa lein.</p><button data-go="2">Shuru karein</button></section>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:12px;font:14px/1.45 system-ui,sans-serif;color:#17321f;background:radial-gradient(circle at 10% 0,#c9efb9,transparent 45%),radial-gradient(circle at 100% 100%,#b5e3c0,transparent 45%),#f5fbf1}
+main{width:100%;max-width:440px;padding:4px}
+.brand{mix-blend-mode:multiply;display:block;height:58px;max-width:100%;margin:0 auto 6px;object-fit:contain}
+section{animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+h1,h2{text-align:center;text-wrap:balance;margin:0 0 8px;color:#14532d;line-height:1.25}h1{font-size:23px}h2{font-size:18px}h3{margin:0 0 4px;font-size:14px;color:#14532d}p{margin:6px 0}.center{text-align:center}
+input:not([type=checkbox]){width:100%;padding:11px;margin:4px 0;border:1px solid #c5dfbd;border-radius:11px;font:16px system-ui;background:#fbfef9}input:focus{outline:2px solid #3c9d35}
+label{display:flex;gap:8px;margin:6px 0;padding:9px;border:1px solid #dcefd3;border-radius:11px}input[type=checkbox]{accent-color:#2e7d32}
+button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:999px;background:linear-gradient(135deg,#2e7d32,#1b5e20);color:#fff;font:600 14px system-ui;cursor:pointer}button:disabled{background:#c3d3bf;color:#35503a;cursor:not-allowed}
+.verify{background:#eef9e8;border:1px dashed #3c9d35;border-radius:14px;padding:10px;text-align:center}#gbtn{display:flex;justify-content:center}
+#rules{height:calc(100vh - 250px);height:calc(100dvh - 250px);min-height:200px;overflow-y:auto;scroll-behavior:smooth;padding-right:5px}
+.card{border:1px solid #dcefd3;border-radius:14px;padding:11px;margin-bottom:8px;background:#fafdf8}.key{background:#e7f6df;border-left:3px solid #3c9d35;border-radius:6px;padding:6px 9px;font-weight:600}
+#hint{font-size:12px;text-align:center;margin:6px 0 0}
+#slides{display:grid;overflow:hidden}
+.slide{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .8s,transform .8s,visibility .8s}
+.slide.on{opacity:1;visibility:visible;transform:none}.big{font-size:56px;margin:8px 0}
+#ad{width:100%;margin:0;padding:0;background:none}#ad img{display:block;margin:auto;max-width:100%;max-height:52vh;max-height:52dvh}
+.dots{display:flex;justify-content:center}.dots button{width:32px;height:28px;margin:0;padding:0;background:none}
+.dots button::after{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:9px;background:#b5d9ab;transition:width .3s}.dots button[aria-current=true]::after{width:22px;background:#2e7d32}
+#zoom{padding:0;border:0;background:none}#zoom::backdrop{background:#0d2a14e6}#zoom img{display:block;width:min(92vw,85vh);height:auto}
+.stage{position:relative;width:100%;aspect-ratio:3/4;max-width:calc(55vh * var(--r,.75));max-width:calc(55dvh * var(--r,.75));margin:8px auto;border-radius:20px;overflow:hidden;background:#e4f3dc}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mirror{transform:scaleX(-1)}
+#guide{position:absolute;inset:0;pointer-events:none}#guide i{position:absolute;top:20%;width:38%;height:52%;border:3px dashed #fff;border-radius:50%;filter:drop-shadow(0 0 3px #000a)}#guide i:first-child{left:8%}#guide i:last-child{right:8%}
+#wait{position:absolute;inset:0;display:grid;place-content:center;padding:14px;font-weight:600}
+.row{display:flex;gap:10px}.ghost{background:#fff;color:#14532d;border:2px solid #2e7d32}
+#msg{color:#b00020;font-weight:600;text-align:center}.ok{background:#e7f6df;border-radius:14px;padding:12px;margin:8px 0;overflow-wrap:anywhere}#rid{font:700 22px monospace;color:#14532d}
+.confetti{position:fixed;top:-12px;width:8px;height:12px;pointer-events:none;animation:fall 3s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){section{animation:none}.slide{transition:none;transform:none}.confetti{display:none}}
+body:has([data-s="1"]:not([hidden])) .brand{height:90px}
+body{place-items:start center}main{display:flex;flex-direction:column;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px)}
+.brand{flex:none;height:76px;margin:0 auto 10px}body:has([data-s="1"]:not([hidden])) .brand{height:112px}
+section:not([hidden]){flex:1;display:flex;flex-direction:column}section>button:last-child{flex:none}
+[data-s="1"]>button{margin-top:4px}.dots{margin-top:auto}
+.slide{justify-content:flex-start;align-items:stretch;text-align:left}.slide h2{margin-bottom:8px}.greet{text-align:center;font-weight:600;margin:0 0 10px}
+#ad img{max-height:36vh;max-height:36dvh;margin-bottom:8px}
+#rules{height:calc(100dvh - 240px)}
+section[data-s="3"]:not([hidden]),section[data-s="4"]:not([hidden]),section[data-s="5"]:not([hidden]){justify-content:center}
+#rules #ad{flex:none}#rules #ad img{max-height:34dvh}
+body:has([data-s="1"]:not([hidden])){background:radial-gradient(circle at 50% 35%,#17663a 0,#08351f 45%,#031a12 100%) fixed;color:#fff}
+body:has([data-s="1"]:not([hidden])) .brand{display:none}
+section[data-s="1"]:not([hidden]){justify-content:center;align-items:center;text-align:center;position:relative;z-index:1}
+.hero p{margin:4px 0;font-size:clamp(18px,6vw,26px);letter-spacing:.35em;text-transform:uppercase;color:#d9f7d0}
+.hero h1{margin:8px 0 0;color:#fff;font-size:clamp(28px,9vw,46px);line-height:1.15}
+.hero h1 span{display:block;font-size:clamp(72px,27vw,140px);line-height:1.1;font-weight:900;background:linear-gradient(#fff3b0,#ffc83d 55%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trophy{font-size:clamp(56px,18vw,90px);filter:drop-shadow(0 0 24px #ffc83d99)}
+[data-s="1"]>button{width:100%;max-width:340px;margin-top:28px;background:linear-gradient(#ffd95e,#f5a800);color:#1c2b12;font-weight:800;box-shadow:0 8px 30px #ffb30066}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.fx::before,.fx::after{content:"";position:absolute;inset:-200px 0 0;background-image:radial-gradient(circle,#ffd95e 3px,#0000 4px),radial-gradient(circle,#ff6f91 3px,#0000 4px),radial-gradient(circle,#7ee8fa 2px,#0000 3px);background-size:110px 200px,170px 200px,90px 200px;background-position:10px 20px,70px 110px,40px 170px;opacity:.55;animation:fall 9s linear infinite}
+.fx::after{transform:scaleX(-1);opacity:.3;animation-duration:15s}@keyframes fall{to{translate:0 200px}}
+.fx i{position:absolute;width:150px;height:150px;border-radius:50%;background:repeating-conic-gradient(#ffd95e 0 3deg,#0000 3deg 20deg);-webkit-mask:radial-gradient(#0000 30%,#000 45%,#0000 70%);mask:radial-gradient(#0000 30%,#000 45%,#0000 70%);animation:burst 2.8s ease-out infinite}
+.fx i:nth-child(1){top:4%;left:-30px}.fx i:nth-child(2){top:12%;right:-35px;filter:hue-rotate(290deg);animation-delay:.9s}.fx i:nth-child(3){bottom:12%;left:8%;filter:hue-rotate(140deg);animation-delay:1.7s}
+@keyframes burst{0%{scale:.2;opacity:0}30%{opacity:1}100%{scale:1.2;opacity:0}}
+@media(max-height:520px){.trophy{display:none}.hero h1{font-size:24px}.hero h1 span{font-size:64px}[data-s="1"]>button{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.fx::before,.fx::after,.fx i{animation:none}}
+.invite{margin-top:16px;text-align:center}.invite h3{margin:0 0 8px}.invite .key{text-align:left}#shared{overflow-wrap:anywhere;min-height:1.4em}
+body .brand,body:has([data-s]) .brand{height:clamp(84px,16dvh,130px);margin:clamp(12px,6dvh,56px) auto 16px}
+body:has([data-s="1"]:not([hidden])) .brand{display:none}
+#rules{height:calc(100dvh - 170px - clamp(84px,16dvh,130px) - clamp(12px,6dvh,56px));min-height:160px}
+</style></head><body><main><img class="brand" src="/static/images/logo.png" alt="GreenBEE, Rent a Friend, Anytime">
+<section data-s="1">
+<div class="fx" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="hero"><div class="trophy" aria-hidden="true">🏆</div><p>Welcome</p><h1>New Year<br>Selfie Competition<span>2027</span></h1></div>
+<button data-go="2">Shuru karein</button></section>
 <section data-s="2" hidden><h2>Guidelines and instructions</h2>
 <div id="rules" tabindex="0" role="region" aria-label="Competition instructions">
-<div class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-8 12-8 12 0M16 5a3 3 0 010 6M17 14c3 0 4 3 4 6"/></svg>Participation eligibility</h3><p class="sub">Who can participate?</p><p class="key">Both participants must be at least 18, and both must willingly agree to take part.</p><ul><li>Participation is completely voluntary.</li><li>Both of you agree to appear in the submitted selfie.</li><li>Both of you must be physically visible in the photo.</li><li>One email address can be used for only one entry.</li></ul></div>
-<div class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Registration process</h3><p class="sub">Complete your registration</p><p>You will need to provide:</p><ul><li>Your full name</li><li>A valid 10-digit mobile number</li><li>Your email address</li><li>Your partner’s name</li></ul><p class="key">Google email verification is mandatory. It confirms that the email is yours, and your registration email must match the Google account you verify.</p></div>
-<div class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Selfie requirements</h3><p class="sub">Capture your competition selfie</p><p class="key">Both of you must be in the same photo, with both faces clearly visible.</p><ul><li>Take a genuine, new photo with your device camera on the selfie step.</li><li>Avoid blurry, very dark or unclear photos.</li><li>Check the photo before you submit it.</li><li>Not happy with it? Retake it before submitting.</li></ul></div>
-<div class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 018 0v4"/></svg>Privacy and image protection</h3><p class="sub">Your privacy matters</p><ul><li>Your photo is stored privately in Google Drive.</li><li>Only authorised administrators can access it.</li><li>It is processed for competition purposes, as per the consent you give.</li><li>Your personal details are used for registration and running the competition.</li></ul><p class="key">Your photo is not made public by default.</p></div>
-<div class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Final submission</h3><p class="sub">Complete your participation</p><ol><li>Complete the registration.</li><li>Capture your selfie.</li><li>Review your photo.</li><li>Select <b>Save &amp; Proceed</b>.</li><li>Wait for the submission confirmation.</li><li>Keep your Registration ID for future reference.</li></ol><p>The final confirmation appears after your registration and photo are both submitted successfully.</p></div>
-<div class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l10 5V5L7 10zM20 9v6"/></svg>Results and announcement</h3><p class="sub">What happens next?</p><ul><li>Your entry is recorded after successful submission.</li><li>Keep your Registration ID safe.</li><li>Official results will be announced through the designated announcement channel.</li><li>The result date and channel will be displayed once confirmed.</li></ul></div>
+<button type="button" id="ad" aria-label="Image badi karke dekhein"></button>
+<div class="card"><h3>👥 Kaun hissa le sakta hai?</h3><p>Ye competition do logon ki jodi ke liye hai. Hissa lena poori tarah aapki marzi hai, aur dono ko selfie mein aane ke liye khushi se raazi hona chahiye.</p><p class="key">Dono ki umar kam se kam 18 saal ho. Ek email se sirf ek entry hogi.</p></div>
+<div class="card"><h3>📝 Registration kaise karein?</h3><p>Agli screen par pehle “Sign in with Google” dabaiye. Phir apna poora naam, 10 ank ka mobile number aur partner ka naam likhiye. Dono consent box tick karke “Register karein” dabaiye.</p><p class="key">Google verification zaroori hai. Email wahi hoga jis Google account se aap sign in karenge.</p></div>
+<div class="card"><h3>📸 Selfie kaise lein?</h3><p>Camera apne aap khulega, permission “Allow” karein. Roshni wali jagah chunein, dono frame mein aayein aur photo khinchein. Photo pasand na aaye to “Retake” dabakar dobara lein.</p><p class="key">Dono ke chehre saaf dikhne chahiye. Dhundhli ya andheri photo se bachein.</p></div>
+<div class="card"><h3>🔒 Aapki privacy</h3><p>Aapki photo private Google Drive mein rakhi jati hai aur public nahi ki jati. Sirf authorised admins use dekh sakte hain. Aapki jaankari registration aur competition chalane ke liye, aapki di hui consent ke mutabik, use hoti hai.</p></div>
+<div class="card"><h3>✅ Entry poori kaise hogi?</h3><p>Photo dekh kar “Confirm &amp; Save” dabaiye aur confirmation ka intezaar kijiye. Save hone ke baad “Next” chalu hoga.</p><p class="key">Photo khinchna kaafi nahi, save hona zaroori hai. Save hone ke baad photo badli nahi ja sakti. Registration ID sambhal kar rakhein.</p></div>
+<div class="card"><h3>🏆 Result kab aayega?</h3><p>Successful submission ke baad aapki entry record ho jati hai. Official result chune gaye announcement channel par bataya jayega. Tareekh aur channel confirm hone par yahan dikhaye jayenge.</p></div>
 </div><p id="hint" aria-live="polite">Scroll to the end to continue</p><button id="next" data-go="3" disabled>Next</button></section>
-<section data-s="3" hidden><h2>Registration</h2><div id="gbtn"></div>
+<section data-s="3" hidden><h2>Registration</h2><div class="verify"><h3>Step 1: Email verify karein</h3><div id="gbtn"></div></div>
 <form id="reg"><input name="name" placeholder="Poora naam" required><input name="phone" placeholder="Mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
 <input name="email" type="email" placeholder="Google se verify karein" readonly><input name="partner" placeholder="Partner ka naam" required>
 <label><input type="checkbox" name="image_consent" required> Hum dono photo processing ki consent dete hain.</label>
 <label><input type="checkbox" name="rules_consent" required> Hum dono 18+ hain aur guidelines maante hain.</label><button>Register karein</button></form></section>
-<section data-s="4" hidden><h2>Selfie</h2><p>Dono frame mein aayein.</p><input type="file" id="pic" accept="image/*" capture="user"><img id="preview" alt="Selfie preview" hidden><button id="send" disabled>Save &amp; Proceed</button></section>
-<section data-s="5" hidden><h2>🎉 Entry submit ho gayi</h2><p id="done" style="white-space:pre-line"></p></section>
+<section data-s="4" hidden class="center"><h2>📸 New Year Selfie</h2><p id="tip">Dono chehre ovals ke andar rakhein, camera aankhon ki height par aur roshni saamne ho 💡</p>
+<div class="stage"><p id="wait"></p><video id="cam" class="mirror" autoplay playsinline muted hidden></video><img id="preview" alt="Aapki selfie" hidden><div id="guide" hidden><i></i><i></i></div></div>
+<input type="file" id="pic" accept="image/*" capture="user" hidden><p id="state" aria-live="polite"></p>
+<button id="open" hidden>📷 Camera kholein</button><button id="snap" hidden>📸 Capture</button>
+<div class="row"><button id="retake" class="ghost" hidden>🔄 Retake</button><button id="send" hidden>✅ Confirm &amp; Save</button></div>
+<button id="pick" class="ghost" hidden>🖼️ Device camera / gallery</button><button id="go" hidden>Next 🎉</button></section>
+<section data-s="5" hidden class="center"><h2>🎊 Badhai ho! Entry submit ho gayi</h2><p>Hissa lene ke liye dhanyavaad.</p><div class="ok"><p>Registration ID</p><p id="rid"></p><p id="done" style="white-space:pre-line"></p></div><div class="card"><h3>🏆 Result</h3><p>Tareekh aur announcement channel: <b>jald ghoshit honge</b>.</p></div><p><b>Happy New Year 2027! 🥳</b> Registration ID ka screenshot rakh lein.</p><div class="invite"><h3>🎊 Dosto ko bhi bulayein!</h3><p class="key">Apne doston ko link bhejein aur unhe bhi competition mein invite karein 🤳🏆</p>
+<button type="button" id="share">📤 Share with your friends</button><button type="button" id="copy" class="ghost">🔗 Copy webpage URL</button><p id="shared" aria-live="polite"></p></div>
+</section>
 <p id="msg" role="alert"></p></main>
+<dialog id="zoom"><img src="/static/images/poster.webp" alt="GreenBEE coffee cup with QR code. Scan the QR to win up to a 10k prize pool."></dialog>
 <script>
 const $=s=>document.querySelector(s),CSRF={{ csrf|tojson }};let blob;
 const show=n=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.dataset.s!=n);$('#msg').textContent=''};
@@ -41,10 +98,37 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.g
 async function post(url,body){const json=!(body instanceof FormData);try{const r=await fetch(url,{method:'POST',headers:{'X-CSRF-Token':CSRF,...(json&&{'Content-Type':'application/json'})},body:json?JSON.stringify(body):body});const j=await r.json();if(!r.ok)throw j.error;return j}catch(e){$('#msg').textContent=typeof e==='string'?e:'Network problem, dobara try karein';return null}}
 function initG(){google.accounts.id.initialize({client_id:{{ client_id|tojson }},callback:async r=>{const j=await post('/auth/google',{credential:r.credential});if(j)$('#reg').email.value=j.email}});google.accounts.id.renderButton($('#gbtn'),{theme:'outline'})}
 $('#reg').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
-const j=await post('/register',{name:f.name.value,phone:f.phone.value,email:f.email.value,partner:f.partner.value,image_consent:f.image_consent.checked,rules_consent:f.rules_consent.checked});b.disabled=false;if(j)show(4)};
-$('#pic').onchange=async e=>{blob=null;$('#send').disabled=true;try{const i=await createImageBitmap(e.target.files[0]),k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));$('#preview').src=URL.createObjectURL(blob);$('#preview').hidden=false;$('#send').disabled=false}catch{$('#msg').textContent='Photo nahi khuli'}};
-$('#send').onclick=async()=>{$('#send').disabled=true;const d=new FormData();d.append('selfie',blob,'selfie.jpg');const j=await post('/selfie',d);$('#send').disabled=false;if(j){show(5);$('#done').textContent=`ID: ${j.id}\nNaam: ${j.name}\nVerified email: ${j.email}\nSelfie: ${j.status}`}};
+const j=await post('/register',{name:f.name.value,phone:f.phone.value,email:f.email.value,partner:f.partner.value,image_consent:f.image_consent.checked,rules_consent:f.rules_consent.checked});b.disabled=false;if(j){show(4);openCam()}};
+let stream,run=0;const cam=$('#cam'),el=(i,v)=>$(i).hidden=!v,say=t=>$('#state').textContent=t;
+function ui(m,text=''){el('#cam',m==='live');el('#guide',m==='live');el('#snap',m==='live');el('#preview',m==='shot');el('#retake',m==='shot');el('#send',m==='shot');el('#open',m==='idle'||m==='error');el('#pick',m!=='shot');$('#wait').textContent=m==='idle'?'🤳 Camera band hai':m==='loading'?'⏳ Camera khul raha hai… Permission “Allow” karein':m==='error'?'⚠️ '+text:''}
+const stop=()=>{run++;stream?.getTracks().forEach(t=>t.stop());stream=null;cam.srcObject=null};
+const fit=(w,h)=>$('.stage').style.cssText=`--r:${w/h};aspect-ratio:${w}/${h}`;
+cam.onresize=()=>{if(cam.videoWidth)fit(cam.videoWidth,cam.videoHeight)};
+const ERR={NotAllowedError:'Camera permission band hai. Address bar ke lock icon se Allow karein, phir dobara kholein.',NotFoundError:'Koi camera nahi mila.',NotReadableError:'Camera kisi aur app mein chal raha hai. Use band karke dobara try karein.'};
+async function openCam(){stop();const id=run;blob=null;say('');$('#msg').textContent='';ui('loading');
+if(!navigator.mediaDevices?.getUserMedia)return ui('error','Is browser mein live camera nahi chalta. HTTPS link ko Chrome ya Safari mein kholein.');
+try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+if(id!==run)return s.getTracks().forEach(t=>t.stop());
+stream=s;cam.srcObject=s;await cam.play();if(id!==run)return;ui('live');
+s.getVideoTracks()[0].onended=()=>{stop();ui('error','Camera band ho gaya. Dobara kholein.')}}
+catch(e){if(id!==run)return;stop();ui('error',ERR[e.name]||'Camera nahi khula. Dobara try karein.')}}
+async function use(src,w,h,mirror){const k=Math.min(1,1280/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);stop();const id=run;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(id!==run)return;if(!b)return ui('error','Photo nahi bani, dobara try karein.');blob=b;const p=$('#preview');URL.revokeObjectURL(p.src);p.src=URL.createObjectURL(b);p.classList.toggle('mirror',mirror);fit(c.width,c.height);ui('shot');say('Dono chehre saaf hain? Tabhi Confirm karein. Photo abhi save nahi hui.')}
+$('#open').onclick=$('#retake').onclick=openCam;
+$('#snap').onclick=()=>{if(cam.videoWidth)use(cam,cam.videoWidth,cam.videoHeight,true)};
+$('#pick').onclick=()=>$('#pic').click();
+$('#pic').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const i=await createImageBitmap(f);await use(i,i.width,i.height,false)}catch{stop();ui('error','Ye photo nahi khuli. Dusri chunein.')}};
+$('#send').onclick=async()=>{$('#send').disabled=$('#retake').disabled=true;say('⏳ Upload ho rahi hai…');$('#msg').textContent='';const d=new FormData();d.append('selfie',blob,'selfie.jpg');const j=await post('/selfie',d);$('#send').disabled=$('#retake').disabled=false;
+if(j&&j.status==='Completed'){el('#send',0);el('#retake',0);el('#tip',0);el('#go',1);say('✅ Selfie save ho gayi');$('#rid').textContent=j.id;$('#done').textContent=`Naam: ${j.name}\nEmail (verified ✅): ${j.email}\nSelfie: save ho gayi ✅`}else say('Save nahi hui. Dobara try karein.')};
+$('#go').onclick=()=>{show(5);for(let i=0;i<40;i++){const s=document.createElement('i');s.className='confetti';s.style.cssText=`left:${Math.random()*100}%;background:hsl(${i*47},75%,50%);animation-delay:${Math.random()}s`;document.body.append(s);setTimeout(()=>s.remove(),4500)}};
+const off=()=>{if(stream||!$('#wait').textContent.indexOf('⏳')){stop();ui('idle')}};
+addEventListener('pagehide',off);document.addEventListener('visibilitychange',()=>{if(document.hidden)off()});
 const rules=$('#rules'),next=$('#next');
 const atEnd=()=>{if(next.disabled&&rules.clientHeight&&rules.scrollTop+rules.clientHeight>=rules.scrollHeight-4){next.disabled=false;$('#hint').textContent='You have reached the end'}};
 rules.addEventListener('scroll',atEnd,{passive:true});new ResizeObserver(atEnd).observe(rules);
+$('#ad').onclick=()=>$('#zoom').showModal();$('#zoom').onclick=()=>$('#zoom').close();
+const link=location.origin+location.pathname,note=t=>$('#shared').textContent=t;
+async function copyLink(){try{await navigator.clipboard.writeText(link)}catch{const t=document.createElement('textarea');t.value=link;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)return note('Link ko yahan se copy karein: '+link)}note('✅ Link copy ho gaya')}
+$('#copy').onclick=copyLink;
+$('#share').onclick=async()=>{note('');if(!navigator.share)return window.open('https://wa.me/?text='+encodeURIComponent('🎉 New Year Selfie Competition 2027 mein hissa lo! '+link),'_blank','noopener');
+try{await navigator.share({title:'New Year Selfie Competition 2027',text:'🎉 New Year Selfie Competition 2027 mein hissa lo!',url:link})}catch(e){if(e.name!=='AbortError')copyLink()}};
 </script></body></html>
