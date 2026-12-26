@@ -75,19 +75,19 @@ body:has([data-s="1"]:not([hidden])) .brand{display:none}
 <div class="card"><h3>✅ Entry poori kaise hogi?</h3><p>Photo dekh kar “Confirm &amp; Save” dabaiye aur confirmation ka intezaar kijiye. Save hone ke baad “Next” chalu hoga.</p><p class="key">Photo khinchna kaafi nahi, save hona zaroori hai. Save hone ke baad photo badli nahi ja sakti. Registration ID sambhal kar rakhein.</p></div>
 <div class="card"><h3>🏆 Result kab aayega?</h3><p>Successful submission ke baad aapki entry record ho jati hai. Official result chune gaye announcement channel par bataya jayega. Tareekh aur channel confirm hone par yahan dikhaye jayenge.</p></div>
 </div><p id="hint" aria-live="polite">Scroll to the end to continue</p><button id="next" data-go="3" disabled>Next</button></section>
-<section data-s="3" hidden><h2>Registration</h2><div class="verify"><h3>Step 1: Email verify karein</h3><div id="gbtn"></div></div>
-<form id="reg"><input name="name" placeholder="Poora naam" required><input name="phone" placeholder="Mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
-<input name="email" type="email" placeholder="Google se verify karein" readonly><input name="partner" placeholder="Partner ka naam" required>
+<section data-s="3" hidden><h2>Registration</h2><div class="verify"><h3>Email verify karein</h3><div id="gbtn"></div><p><i>Click on sign with google first!</i></p></div>
+<form id="reg"><input name="name" placeholder="Your Full Name" required><input name="phone" placeholder="Mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
+<input name="email" type="Your Email" placeholder="Your Email Address" readonly><input name="partner" placeholder="Partner's Full name" required>
 <label><input type="checkbox" name="image_consent" required> Hum dono photo processing ki consent dete hain.</label>
 <label><input type="checkbox" name="rules_consent" required> Hum dono 18+ hain aur guidelines maante hain.</label><button>Register karein</button></form></section>
 <section data-s="4" hidden class="center"><h2>📸 New Year Selfie</h2><p id="tip">Dono chehre ovals ke andar rakhein, camera aankhon ki height par aur roshni saamne ho 💡</p>
 <div class="stage"><p id="wait"></p><video id="cam" class="mirror" autoplay playsinline muted hidden></video><img id="preview" alt="Aapki selfie" hidden><div id="guide" hidden><i></i><i></i></div></div>
 <input type="file" id="pic" accept="image/*" capture="user" hidden><p id="state" aria-live="polite"></p>
 <button id="open" hidden>📷 Camera kholein</button><button id="snap" hidden>📸 Capture</button>
-<div class="row"><button id="retake" class="ghost" hidden>🔄 Retake</button><button id="send" hidden>✅ Confirm &amp; Save</button></div>
-<button id="pick" class="ghost" hidden>🖼️ Device camera / gallery</button><button id="go" hidden>Next 🎉</button></section>
-<section data-s="5" hidden class="center"><h2>🎊 Badhai ho! Entry submit ho gayi</h2><p>Hissa lene ke liye dhanyavaad.</p><div class="ok"><p>Registration ID</p><p id="rid"></p><p id="done" style="white-space:pre-line"></p></div><div class="card"><h3>🏆 Result</h3><p>Tareekh aur announcement channel: <b>jald ghoshit honge</b>.</p></div><p><b>Happy New Year 2027! 🥳</b> Registration ID ka screenshot rakh lein.</p><div class="invite"><h3>🎊 Dosto ko bhi bulayein!</h3><p class="key">Apne doston ko link bhejein aur unhe bhi competition mein invite karein 🤳🏆</p>
-<button type="button" id="share">📤 Share with your friends</button><button type="button" id="copy" class="ghost">🔗 Copy webpage URL</button><p id="shared" aria-live="polite"></p></div>
+<div class="row"><button id="retake" class="ghost" hidden>Retake</button><button id="send" hidden>✅ Confirm &amp; Save</button></div>
+<button id="pick" class="ghost" hidden>Device camera / gallery</button><button id="go" hidden>Next</button></section>
+<section data-s="5" hidden class="center"><h2>Badhai ho! Entry submit ho gayi</h2><p>Hissa lene ke liye dhanyavaad.</p><div class="ok"><p>Registration ID</p><p id="rid"></p><p id="done" style="white-space:pre-line"></p></div><div class="card"><h3>🏆 Result</h3><p>Tareekh aur announcement channel: <b>jald ghoshit honge</b>.</p></div><p><b>Happy New Year 2027!</b> Registration ID ka screenshot rakh lein.</p><div class="invite"><h3>Dosto ko bhi bulayein!</h3><p class="key">Apne doston ko link bhejein aur unhe bhi competition mein invite karein 🏆</p>
+<button type="button" id="share">Share with your friends</button><button type="button" id="copy" class="ghost">🔗 Copy webpage URL</button><p id="shared" aria-live="polite"></p></div>
 </section>
 <p id="msg" role="alert"></p></main>
 <dialog id="zoom"><img src="/static/images/poster.webp" alt="GreenBEE coffee cup with QR code. Scan the QR to win up to a 10k prize pool."></dialog>
@@ -129,6 +129,6 @@ $('#ad').onclick=()=>$('#zoom').showModal();$('#zoom').onclick=()=>$('#zoom').cl
 const link=location.origin+location.pathname,note=t=>$('#shared').textContent=t;
 async function copyLink(){try{await navigator.clipboard.writeText(link)}catch{const t=document.createElement('textarea');t.value=link;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)return note('Link ko yahan se copy karein: '+link)}note('✅ Link copy ho gaya')}
 $('#copy').onclick=copyLink;
-$('#share').onclick=async()=>{note('');if(!navigator.share)return window.open('https://wa.me/?text='+encodeURIComponent('🎉 New Year Selfie Competition 2027 mein hissa lo! '+link),'_blank','noopener');
-try{await navigator.share({title:'New Year Selfie Competition 2027',text:'🎉 New Year Selfie Competition 2027 mein hissa lo!',url:link})}catch(e){if(e.name!=='AbortError')copyLink()}};
+$('#share').onclick=async()=>{note('');if(!navigator.share)return window.open('https://wa.me/?text='+encodeURIComponent('New Year Selfie Competition 2027 mein hissa lo! '+link),'_blank','noopener');
+try{await navigator.share({title:'New Year Selfie Competition 2027',text:'New Year Selfie Competition 2027 mein hissa lo!',url:link})}catch(e){if(e.name!=='AbortError')copyLink()}};
 </script></body></html>
